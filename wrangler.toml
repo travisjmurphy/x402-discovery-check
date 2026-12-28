@@ -1,0 +1,11 @@
+# x402 Discovery Readiness Check (x402 v2 + MCP, Base mainnet USDC). NOT deployed.
+# No payout address here: set X402_PAY_TO as a Worker secret/var at deploy time (required; fails closed with 503 if unset).
+name = "x402-discovery-check"
+main = "src/worker.ts"
+compatibility_date = "2026-08-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+preview_urls = false
+
+[observability]
+enabled = false

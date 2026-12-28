@@ -1,0 +1,1220 @@
+{
+  "ranAt": "Mon Dec 28 2026 05:07:36 GMT-0400 (Atlantic Standard Time)",
+  "summary": {
+    "passed": 12,
+    "total": 12
+  },
+  "checks": [
+    {
+      "name": "live check https://x402-public-data.loudtzu.workers.dev/weather/brief",
+      "ok": true,
+      "detail": "verdict=NEEDS_FIXES score=95 routes=/weather/brief:NEEDS_FIXES/95 fixes=[WELL_KNOWN_X402_JSON_MISSING, CORS_EXPOSE_HEADERS_INCOMPLETE, MCP_MANIFEST_MISSING] bazaar=[\"extensions.bazaar (PAYMENT-REQUIRED header)\"]"
+    },
+    {
+      "name": "live check https://x402-public-data.loudtzu.workers.dev/",
+      "ok": true,
+      "detail": "verdict=NEEDS_FIXES score=95 routes=/weather/brief:NEEDS_FIXES/95,/ca/macro:NEEDS_FIXES/95,/reg/radar:NEEDS_FIXES/95,/company/snapshot:NEEDS_FIXES/95 fixes=[WELL_KNOWN_X402_JSON_MISSING, CORS_EXPOSE_HEADERS_INCOMPLETE, MCP_MANIFEST_MISSING] bazaar=[\"extensions.bazaar (PAYMENT-REQUIRED header)\"]"
+    },
+    {
+      "name": "live check https://x402-launch-check.loudtzu.workers.dev/check",
+      "ok": true,
+      "detail": "verdict=NEEDS_FIXES score=95 routes=/check:NEEDS_FIXES/95 fixes=[WELL_KNOWN_X402_JSON_MISSING, CORS_EXPOSE_HEADERS_INCOMPLETE, MCP_MANIFEST_MISSING] bazaar=[\"extensions.bazaar (PAYMENT-REQUIRED header)\"]"
+    },
+    {
+      "name": "SSRF block http://localhost/",
+      "ok": true,
+      "detail": "PRIVATE_OR_INTERNAL_HOST"
+    },
+    {
+      "name": "SSRF block http://169.254.169.254/latest/meta-data/",
+      "ok": true,
+      "detail": "PRIVATE_OR_INTERNAL_HOST"
+    },
+    {
+      "name": "SSRF block http://10.0.0.1/",
+      "ok": true,
+      "detail": "PRIVATE_OR_INTERNAL_HOST"
+    },
+    {
+      "name": "SSRF block http://[::1]/",
+      "ok": true,
+      "detail": "PRIVATE_OR_INTERNAL_HOST"
+    },
+    {
+      "name": "SSRF block http://2130706433/",
+      "ok": true,
+      "detail": "PRIVATE_OR_INTERNAL_HOST"
+    },
+    {
+      "name": "SSRF block file:///etc/passwd",
+      "ok": true,
+      "detail": "SCHEME_NOT_ALLOWED"
+    },
+    {
+      "name": "live stdio MCP tools/list",
+      "ok": true
+    },
+    {
+      "name": "live stdio MCP check_x402_discovery",
+      "ok": true,
+      "detail": "verdict=NEEDS_FIXES score=95"
+    },
+    {
+      "name": "live stdio MCP SSRF block 192.168.1.1",
+      "ok": true
+    }
+  ],
+  "reports": {
+    "https://x402-public-data.loudtzu.workers.dev/weather/brief": {
+      "service": "x402-discovery-check",
+      "checkedAt": "2026-12-28T09:07:36.222Z",
+      "input": {
+        "url": "https://x402-public-data.loudtzu.workers.dev/weather/brief",
+        "method": null,
+        "usedExample": false,
+        "mode": "route"
+      },
+      "origin": "https://x402-public-data.loudtzu.workers.dev",
+      "originReachable": true,
+      "routeDiscovery": "input route URL",
+      "verdict": "NEEDS_FIXES",
+      "score": 95,
+      "summary": "The route returns a valid 402, but 1 discovery gap(s) remain. See fixes in priority order.",
+      "bestRoute": "/weather/brief",
+      "routes": [
+        {
+          "route": "https://x402-public-data.loudtzu.workers.dev/weather/brief",
+          "path": "/weather/brief",
+          "method": "GET",
+          "methodSource": "openapi",
+          "reachable": true,
+          "checks": {
+            "probe": {
+              "method": "GET",
+              "status": 402,
+              "finalUrl": "https://x402-public-data.loudtzu.workers.dev/weather/brief",
+              "redirects": [],
+              "is402": true,
+              "challengeSource": "PAYMENT-REQUIRED header",
+              "x402Version": 2,
+              "acceptsCount": 1,
+              "bazaar": {
+                "present": true,
+                "locations": [
+                  "extensions.bazaar (PAYMENT-REQUIRED header)"
+                ],
+                "hasInputSchema": true,
+                "hasOutputSchema": true,
+                "inputSchemaAt": "extensions.bazaar.info.input",
+                "outputSchemaAt": "extensions.bazaar.info.output"
+              },
+              "cors": {
+                "exposeHeaders": null,
+                "exposesPaymentRequired": false,
+                "exposesPaymentResponse": false
+              },
+              "error": null,
+              "ssrfBlocked": null,
+              "attempts": [
+                {
+                  "method": "GET",
+                  "status": 402,
+                  "error": null
+                }
+              ]
+            },
+            "openapi": {
+              "fetched": true,
+              "status": 200,
+              "validJson": true,
+              "hasPaths": true,
+              "routeDocumented": true,
+              "matchedPath": "/weather/brief",
+              "methodsDocumented": [
+                "GET"
+              ],
+              "hasPaymentInfo": true,
+              "has402Response": true,
+              "error": null
+            },
+            "wellKnownX402": {
+              "path": "/.well-known/x402",
+              "status": 200,
+              "validJson": true,
+              "listedRouteCount": 4,
+              "listsTargetRoute": true,
+              "error": null
+            },
+            "wellKnownX402Json": {
+              "path": "/.well-known/x402.json",
+              "status": 404,
+              "validJson": false,
+              "listedRouteCount": 0,
+              "listsTargetRoute": false,
+              "error": null
+            },
+            "llmsTxt": {
+              "status": 200,
+              "contentType": "text/plain;charset=utf-8",
+              "bytes": 1588,
+              "looksLikeHtml": false,
+              "exists": true,
+              "mentionsTargetRoute": true,
+              "error": null
+            }
+          },
+          "bonus": {
+            "corsExposeHeaders": {
+              "exposeHeaders": null,
+              "exposesPaymentRequired": false,
+              "exposesPaymentResponse": false
+            },
+            "mcpManifest": {
+              "status": 404,
+              "validJson": false
+            },
+            "mcpServerCard": {
+              "status": 404,
+              "validJson": false
+            }
+          },
+          "verdict": "NEEDS_FIXES",
+          "score": 95,
+          "fixes": [
+            {
+              "priority": 1,
+              "severity": "medium",
+              "code": "WELL_KNOWN_X402_JSON_MISSING",
+              "title": "Serve /.well-known/x402.json",
+              "detail": "https://x402-public-data.loudtzu.workers.dev/.well-known/x402.json returned HTTP 404. Serve a JSON manifest listing paid routes.",
+              "targetPath": "/.well-known/x402.json"
+            },
+            {
+              "priority": 2,
+              "severity": "low",
+              "code": "CORS_EXPOSE_HEADERS_INCOMPLETE",
+              "title": "Expose payment headers via CORS (optional)",
+              "detail": "Access-Control-Expose-Headers on the 402 should include PAYMENT-REQUIRED and PAYMENT-RESPONSE so browser agents can read them.",
+              "targetPath": "/weather/brief"
+            },
+            {
+              "priority": 3,
+              "severity": "low",
+              "code": "MCP_MANIFEST_MISSING",
+              "title": "Serve an MCP manifest (optional)",
+              "detail": "Neither /.well-known/mcp.json nor /.well-known/mcp/server-card.json returned JSON. Only matters if you offer MCP.",
+              "targetPath": "/.well-known/mcp.json"
+            }
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "priority": 1,
+          "severity": "medium",
+          "code": "WELL_KNOWN_X402_JSON_MISSING",
+          "title": "Serve /.well-known/x402.json",
+          "detail": "https://x402-public-data.loudtzu.workers.dev/.well-known/x402.json returned HTTP 404. Serve a JSON manifest listing paid routes.",
+          "targetPath": "/.well-known/x402.json"
+        },
+        {
+          "priority": 2,
+          "severity": "low",
+          "code": "CORS_EXPOSE_HEADERS_INCOMPLETE",
+          "title": "Expose payment headers via CORS (optional)",
+          "detail": "Access-Control-Expose-Headers on the 402 should include PAYMENT-REQUIRED and PAYMENT-RESPONSE so browser agents can read them.",
+          "targetPath": "/weather/brief"
+        },
+        {
+          "priority": 3,
+          "severity": "low",
+          "code": "MCP_MANIFEST_MISSING",
+          "title": "Serve an MCP manifest (optional)",
+          "detail": "Neither /.well-known/mcp.json nor /.well-known/mcp/server-card.json returned JSON. Only matters if you offer MCP.",
+          "targetPath": "/.well-known/mcp.json"
+        }
+      ],
+      "ssrfBlockedRedirect": null,
+      "limits": {
+        "maxRoutes": 5,
+        "maxRedirects": 3,
+        "timeoutMs": 8000,
+        "maxResponseBytes": 524288
+      },
+      "scoring": {
+        "valid402": 30,
+        "bazaarPresent": 15,
+        "bazaarInput": 10,
+        "bazaarOutput": 10,
+        "openapiExists": 5,
+        "openapiPaymentInfo": 8,
+        "openapi402": 7,
+        "wellKnownJson": 5,
+        "wellKnown": 5,
+        "llms": 5
+      },
+      "notes": [
+        "Unpaid probes only: no payment is sent to the target.",
+        "Overall verdict and score are those of the best checked route when an origin lists several.",
+        "DNS names are not resolved before fetching; literal private IPs, internal names and redirects to them are blocked."
+      ]
+    },
+    "https://x402-public-data.loudtzu.workers.dev/": {
+      "service": "x402-discovery-check",
+      "checkedAt": "2026-12-28T09:07:36.471Z",
+      "input": {
+        "url": "https://x402-public-data.loudtzu.workers.dev/",
+        "method": null,
+        "usedExample": false,
+        "mode": "origin"
+      },
+      "origin": "https://x402-public-data.loudtzu.workers.dev",
+      "originReachable": true,
+      "routeDiscovery": "auto-discovered from /.well-known/x402",
+      "verdict": "NEEDS_FIXES",
+      "score": 95,
+      "summary": "The route returns a valid 402, but 1 discovery gap(s) remain. See fixes in priority order.",
+      "bestRoute": "/weather/brief",
+      "routes": [
+        {
+          "route": "https://x402-public-data.loudtzu.workers.dev/weather/brief",
+          "path": "/weather/brief",
+          "method": "GET",
+          "methodSource": "manifest",
+          "reachable": true,
+          "checks": {
+            "probe": {
+              "method": "GET",
+              "status": 402,
+              "finalUrl": "https://x402-public-data.loudtzu.workers.dev/weather/brief",
+              "redirects": [],
+              "is402": true,
+              "challengeSource": "PAYMENT-REQUIRED header",
+              "x402Version": 2,
+              "acceptsCount": 1,
+              "bazaar": {
+                "present": true,
+                "locations": [
+                  "extensions.bazaar (PAYMENT-REQUIRED header)"
+                ],
+                "hasInputSchema": true,
+                "hasOutputSchema": true,
+                "inputSchemaAt": "extensions.bazaar.info.input",
+                "outputSchemaAt": "extensions.bazaar.info.output"
+              },
+              "cors": {
+                "exposeHeaders": null,
+                "exposesPaymentRequired": false,
+                "exposesPaymentResponse": false
+              },
+              "error": null,
+              "ssrfBlocked": null,
+              "attempts": [
+                {
+                  "method": "GET",
+                  "status": 402,
+                  "error": null
+                }
+              ]
+            },
+            "openapi": {
+              "fetched": true,
+              "status": 200,
+              "validJson": true,
+              "hasPaths": true,
+              "routeDocumented": true,
+              "matchedPath": "/weather/brief",
+              "methodsDocumented": [
+                "GET"
+              ],
+              "hasPaymentInfo": true,
+              "has402Response": true,
+              "error": null
+            },
+            "wellKnownX402": {
+              "path": "/.well-known/x402",
+              "status": 200,
+              "validJson": true,
+              "listedRouteCount": 4,
+              "listsTargetRoute": true,
+              "error": null
+            },
+            "wellKnownX402Json": {
+              "path": "/.well-known/x402.json",
+              "status": 404,
+              "validJson": false,
+              "listedRouteCount": 0,
+              "listsTargetRoute": false,
+              "error": null
+            },
+            "llmsTxt": {
+              "status": 200,
+              "contentType": "text/plain;charset=utf-8",
+              "bytes": 1588,
+              "looksLikeHtml": false,
+              "exists": true,
+              "mentionsTargetRoute": true,
+              "error": null
+            }
+          },
+          "bonus": {
+            "corsExposeHeaders": {
+              "exposeHeaders": null,
+              "exposesPaymentRequired": false,
+              "exposesPaymentResponse": false
+            },
+            "mcpManifest": {
+              "status": 404,
+              "validJson": false
+            },
+            "mcpServerCard": {
+              "status": 404,
+              "validJson": false
+            }
+          },
+          "verdict": "NEEDS_FIXES",
+          "score": 95,
+          "fixes": [
+            {
+              "priority": 1,
+              "severity": "medium",
+              "code": "WELL_KNOWN_X402_JSON_MISSING",
+              "title": "Serve /.well-known/x402.json",
+              "detail": "https://x402-public-data.loudtzu.workers.dev/.well-known/x402.json returned HTTP 404. Serve a JSON manifest listing paid routes.",
+              "targetPath": "/.well-known/x402.json"
+            },
+            {
+              "priority": 2,
+              "severity": "low",
+              "code": "CORS_EXPOSE_HEADERS_INCOMPLETE",
+              "title": "Expose payment headers via CORS (optional)",
+              "detail": "Access-Control-Expose-Headers on the 402 should include PAYMENT-REQUIRED and PAYMENT-RESPONSE so browser agents can read them.",
+              "targetPath": "/weather/brief"
+            },
+            {
+              "priority": 3,
+              "severity": "low",
+              "code": "MCP_MANIFEST_MISSING",
+              "title": "Serve an MCP manifest (optional)",
+              "detail": "Neither /.well-known/mcp.json nor /.well-known/mcp/server-card.json returned JSON. Only matters if you offer MCP.",
+              "targetPath": "/.well-known/mcp.json"
+            }
+          ]
+        },
+        {
+          "route": "https://x402-public-data.loudtzu.workers.dev/ca/macro",
+          "path": "/ca/macro",
+          "method": "GET",
+          "methodSource": "manifest",
+          "reachable": true,
+          "checks": {
+            "probe": {
+              "method": "GET",
+              "status": 402,
+              "finalUrl": "https://x402-public-data.loudtzu.workers.dev/ca/macro",
+              "redirects": [],
+              "is402": true,
+              "challengeSource": "PAYMENT-REQUIRED header",
+              "x402Version": 2,
+              "acceptsCount": 1,
+              "bazaar": {
+                "present": true,
+                "locations": [
+                  "extensions.bazaar (PAYMENT-REQUIRED header)"
+                ],
+                "hasInputSchema": true,
+                "hasOutputSchema": true,
+                "inputSchemaAt": "extensions.bazaar.info.input",
+                "outputSchemaAt": "extensions.bazaar.info.output"
+              },
+              "cors": {
+                "exposeHeaders": null,
+                "exposesPaymentRequired": false,
+                "exposesPaymentResponse": false
+              },
+              "error": null,
+              "ssrfBlocked": null,
+              "attempts": [
+                {
+                  "method": "GET",
+                  "status": 402,
+                  "error": null
+                }
+              ]
+            },
+            "openapi": {
+              "fetched": true,
+              "status": 200,
+              "validJson": true,
+              "hasPaths": true,
+              "routeDocumented": true,
+              "matchedPath": "/ca/macro",
+              "methodsDocumented": [
+                "GET"
+              ],
+              "hasPaymentInfo": true,
+              "has402Response": true,
+              "error": null
+            },
+            "wellKnownX402": {
+              "path": "/.well-known/x402",
+              "status": 200,
+              "validJson": true,
+              "listedRouteCount": 4,
+              "listsTargetRoute": true,
+              "error": null
+            },
+            "wellKnownX402Json": {
+              "path": "/.well-known/x402.json",
+              "status": 404,
+              "validJson": false,
+              "listedRouteCount": 0,
+              "listsTargetRoute": false,
+              "error": null
+            },
+            "llmsTxt": {
+              "status": 200,
+              "contentType": "text/plain;charset=utf-8",
+              "bytes": 1588,
+              "looksLikeHtml": false,
+              "exists": true,
+              "mentionsTargetRoute": true,
+              "error": null
+            }
+          },
+          "bonus": {
+            "corsExposeHeaders": {
+              "exposeHeaders": null,
+              "exposesPaymentRequired": false,
+              "exposesPaymentResponse": false
+            },
+            "mcpManifest": {
+              "status": 404,
+              "validJson": false
+            },
+            "mcpServerCard": {
+              "status": 404,
+              "validJson": false
+            }
+          },
+          "verdict": "NEEDS_FIXES",
+          "score": 95,
+          "fixes": [
+            {
+              "priority": 1,
+              "severity": "medium",
+              "code": "WELL_KNOWN_X402_JSON_MISSING",
+              "title": "Serve /.well-known/x402.json",
+              "detail": "https://x402-public-data.loudtzu.workers.dev/.well-known/x402.json returned HTTP 404. Serve a JSON manifest listing paid routes.",
+              "targetPath": "/.well-known/x402.json"
+            },
+            {
+              "priority": 2,
+              "severity": "low",
+              "code": "CORS_EXPOSE_HEADERS_INCOMPLETE",
+              "title": "Expose payment headers via CORS (optional)",
+              "detail": "Access-Control-Expose-Headers on the 402 should include PAYMENT-REQUIRED and PAYMENT-RESPONSE so browser agents can read them.",
+              "targetPath": "/ca/macro"
+            },
+            {
+              "priority": 3,
+              "severity": "low",
+              "code": "MCP_MANIFEST_MISSING",
+              "title": "Serve an MCP manifest (optional)",
+              "detail": "Neither /.well-known/mcp.json nor /.well-known/mcp/server-card.json returned JSON. Only matters if you offer MCP.",
+              "targetPath": "/.well-known/mcp.json"
+            }
+          ]
+        },
+        {
+          "route": "https://x402-public-data.loudtzu.workers.dev/reg/radar",
+          "path": "/reg/radar",
+          "method": "GET",
+          "methodSource": "manifest",
+          "reachable": true,
+          "checks": {
+            "probe": {
+              "method": "GET",
+              "status": 402,
+              "finalUrl": "https://x402-public-data.loudtzu.workers.dev/reg/radar",
+              "redirects": [],
+              "is402": true,
+              "challengeSource": "PAYMENT-REQUIRED header",
+              "x402Version": 2,
+              "acceptsCount": 1,
+              "bazaar": {
+                "present": true,
+                "locations": [
+                  "extensions.bazaar (PAYMENT-REQUIRED header)"
+                ],
+                "hasInputSchema": true,
+                "hasOutputSchema": true,
+                "inputSchemaAt": "extensions.bazaar.info.input",
+                "outputSchemaAt": "extensions.bazaar.info.output"
+              },
+              "cors": {
+                "exposeHeaders": null,
+                "exposesPaymentRequired": false,
+                "exposesPaymentResponse": false
+              },
+              "error": null,
+              "ssrfBlocked": null,
+              "attempts": [
+                {
+                  "method": "GET",
+                  "status": 402,
+                  "error": null
+                }
+              ]
+            },
+            "openapi": {
+              "fetched": true,
+              "status": 200,
+              "validJson": true,
+              "hasPaths": true,
+              "routeDocumented": true,
+              "matchedPath": "/reg/radar",
+              "methodsDocumented": [
+                "GET"
+              ],
+              "hasPaymentInfo": true,
+              "has402Response": true,
+              "error": null
+            },
+            "wellKnownX402": {
+              "path": "/.well-known/x402",
+              "status": 200,
+              "validJson": true,
+              "listedRouteCount": 4,
+              "listsTargetRoute": true,
+              "error": null
+            },
+            "wellKnownX402Json": {
+              "path": "/.well-known/x402.json",
+              "status": 404,
+              "validJson": false,
+              "listedRouteCount": 0,
+              "listsTargetRoute": false,
+              "error": null
+            },
+            "llmsTxt": {
+              "status": 200,
+              "contentType": "text/plain;charset=utf-8",
+              "bytes": 1588,
+              "looksLikeHtml": false,
+              "exists": true,
+              "mentionsTargetRoute": true,
+              "error": null
+            }
+          },
+          "bonus": {
+            "corsExposeHeaders": {
+              "exposeHeaders": null,
+              "exposesPaymentRequired": false,
+              "exposesPaymentResponse": false
+            },
+            "mcpManifest": {
+              "status": 404,
+              "validJson": false
+            },
+            "mcpServerCard": {
+              "status": 404,
+              "validJson": false
+            }
+          },
+          "verdict": "NEEDS_FIXES",
+          "score": 95,
+          "fixes": [
+            {
+              "priority": 1,
+              "severity": "medium",
+              "code": "WELL_KNOWN_X402_JSON_MISSING",
+              "title": "Serve /.well-known/x402.json",
+              "detail": "https://x402-public-data.loudtzu.workers.dev/.well-known/x402.json returned HTTP 404. Serve a JSON manifest listing paid routes.",
+              "targetPath": "/.well-known/x402.json"
+            },
+            {
+              "priority": 2,
+              "severity": "low",
+              "code": "CORS_EXPOSE_HEADERS_INCOMPLETE",
+              "title": "Expose payment headers via CORS (optional)",
+              "detail": "Access-Control-Expose-Headers on the 402 should include PAYMENT-REQUIRED and PAYMENT-RESPONSE so browser agents can read them.",
+              "targetPath": "/reg/radar"
+            },
+            {
+              "priority": 3,
+              "severity": "low",
+              "code": "MCP_MANIFEST_MISSING",
+              "title": "Serve an MCP manifest (optional)",
+              "detail": "Neither /.well-known/mcp.json nor /.well-known/mcp/server-card.json returned JSON. Only matters if you offer MCP.",
+              "targetPath": "/.well-known/mcp.json"
+            }
+          ]
+        },
+        {
+          "route": "https://x402-public-data.loudtzu.workers.dev/company/snapshot",
+          "path": "/company/snapshot",
+          "method": "GET",
+          "methodSource": "manifest",
+          "reachable": true,
+          "checks": {
+            "probe": {
+              "method": "GET",
+              "status": 402,
+              "finalUrl": "https://x402-public-data.loudtzu.workers.dev/company/snapshot",
+              "redirects": [],
+              "is402": true,
+              "challengeSource": "PAYMENT-REQUIRED header",
+              "x402Version": 2,
+              "acceptsCount": 1,
+              "bazaar": {
+                "present": true,
+                "locations": [
+                  "extensions.bazaar (PAYMENT-REQUIRED header)"
+                ],
+                "hasInputSchema": true,
+                "hasOutputSchema": true,
+                "inputSchemaAt": "extensions.bazaar.info.input",
+                "outputSchemaAt": "extensions.bazaar.info.output"
+              },
+              "cors": {
+                "exposeHeaders": null,
+                "exposesPaymentRequired": false,
+                "exposesPaymentResponse": false
+              },
+              "error": null,
+              "ssrfBlocked": null,
+              "attempts": [
+                {
+                  "method": "GET",
+                  "status": 402,
+                  "error": null
+                }
+              ]
+            },
+            "openapi": {
+              "fetched": true,
+              "status": 200,
+              "validJson": true,
+              "hasPaths": true,
+              "routeDocumented": true,
+              "matchedPath": "/company/snapshot",
+              "methodsDocumented": [
+                "GET"
+              ],
+              "hasPaymentInfo": true,
+              "has402Response": true,
+              "error": null
+            },
+            "wellKnownX402": {
+              "path": "/.well-known/x402",
+              "status": 200,
+              "validJson": true,
+              "listedRouteCount": 4,
+              "listsTargetRoute": true,
+              "error": null
+            },
+            "wellKnownX402Json": {
+              "path": "/.well-known/x402.json",
+              "status": 404,
+              "validJson": false,
+              "listedRouteCount": 0,
+              "listsTargetRoute": false,
+              "error": null
+            },
+            "llmsTxt": {
+              "status": 200,
+              "contentType": "text/plain;charset=utf-8",
+              "bytes": 1588,
+              "looksLikeHtml": false,
+              "exists": true,
+              "mentionsTargetRoute": true,
+              "error": null
+            }
+          },
+          "bonus": {
+            "corsExposeHeaders": {
+              "exposeHeaders": null,
+              "exposesPaymentRequired": false,
+              "exposesPaymentResponse": false
+            },
+            "mcpManifest": {
+              "status": 404,
+              "validJson": false
+            },
+            "mcpServerCard": {
+              "status": 404,
+              "validJson": false
+            }
+          },
+          "verdict": "NEEDS_FIXES",
+          "score": 95,
+          "fixes": [
+            {
+              "priority": 1,
+              "severity": "medium",
+              "code": "WELL_KNOWN_X402_JSON_MISSING",
+              "title": "Serve /.well-known/x402.json",
+              "detail": "https://x402-public-data.loudtzu.workers.dev/.well-known/x402.json returned HTTP 404. Serve a JSON manifest listing paid routes.",
+              "targetPath": "/.well-known/x402.json"
+            },
+            {
+              "priority": 2,
+              "severity": "low",
+              "code": "CORS_EXPOSE_HEADERS_INCOMPLETE",
+              "title": "Expose payment headers via CORS (optional)",
+              "detail": "Access-Control-Expose-Headers on the 402 should include PAYMENT-REQUIRED and PAYMENT-RESPONSE so browser agents can read them.",
+              "targetPath": "/company/snapshot"
+            },
+            {
+              "priority": 3,
+              "severity": "low",
+              "code": "MCP_MANIFEST_MISSING",
+              "title": "Serve an MCP manifest (optional)",
+              "detail": "Neither /.well-known/mcp.json nor /.well-known/mcp/server-card.json returned JSON. Only matters if you offer MCP.",
+              "targetPath": "/.well-known/mcp.json"
+            }
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "priority": 1,
+          "severity": "medium",
+          "code": "WELL_KNOWN_X402_JSON_MISSING",
+          "title": "Serve /.well-known/x402.json",
+          "detail": "https://x402-public-data.loudtzu.workers.dev/.well-known/x402.json returned HTTP 404. Serve a JSON manifest listing paid routes.",
+          "targetPath": "/.well-known/x402.json"
+        },
+        {
+          "priority": 2,
+          "severity": "low",
+          "code": "CORS_EXPOSE_HEADERS_INCOMPLETE",
+          "title": "Expose payment headers via CORS (optional)",
+          "detail": "Access-Control-Expose-Headers on the 402 should include PAYMENT-REQUIRED and PAYMENT-RESPONSE so browser agents can read them.",
+          "targetPath": "/weather/brief"
+        },
+        {
+          "priority": 3,
+          "severity": "low",
+          "code": "MCP_MANIFEST_MISSING",
+          "title": "Serve an MCP manifest (optional)",
+          "detail": "Neither /.well-known/mcp.json nor /.well-known/mcp/server-card.json returned JSON. Only matters if you offer MCP.",
+          "targetPath": "/.well-known/mcp.json"
+        }
+      ],
+      "ssrfBlockedRedirect": null,
+      "limits": {
+        "maxRoutes": 5,
+        "maxRedirects": 3,
+        "timeoutMs": 8000,
+        "maxResponseBytes": 524288
+      },
+      "scoring": {
+        "valid402": 30,
+        "bazaarPresent": 15,
+        "bazaarInput": 10,
+        "bazaarOutput": 10,
+        "openapiExists": 5,
+        "openapiPaymentInfo": 8,
+        "openapi402": 7,
+        "wellKnownJson": 5,
+        "wellKnown": 5,
+        "llms": 5
+      },
+      "notes": [
+        "Unpaid probes only: no payment is sent to the target.",
+        "Overall verdict and score are those of the best checked route when an origin lists several.",
+        "DNS names are not resolved before fetching; literal private IPs, internal names and redirects to them are blocked."
+      ]
+    },
+    "https://x402-launch-check.loudtzu.workers.dev/check": {
+      "service": "x402-discovery-check",
+      "checkedAt": "2026-12-28T09:07:36.712Z",
+      "input": {
+        "url": "https://x402-launch-check.loudtzu.workers.dev/check",
+        "method": null,
+        "usedExample": false,
+        "mode": "route"
+      },
+      "origin": "https://x402-launch-check.loudtzu.workers.dev",
+      "originReachable": true,
+      "routeDiscovery": "input route URL",
+      "verdict": "NEEDS_FIXES",
+      "score": 95,
+      "summary": "The route returns a valid 402, but 1 discovery gap(s) remain. See fixes in priority order.",
+      "bestRoute": "/check",
+      "routes": [
+        {
+          "route": "https://x402-launch-check.loudtzu.workers.dev/check",
+          "path": "/check",
+          "method": "GET",
+          "methodSource": "openapi",
+          "reachable": true,
+          "checks": {
+            "probe": {
+              "method": "GET",
+              "status": 402,
+              "finalUrl": "https://x402-launch-check.loudtzu.workers.dev/check",
+              "redirects": [],
+              "is402": true,
+              "challengeSource": "PAYMENT-REQUIRED header",
+              "x402Version": 2,
+              "acceptsCount": 1,
+              "bazaar": {
+                "present": true,
+                "locations": [
+                  "extensions.bazaar (PAYMENT-REQUIRED header)"
+                ],
+                "hasInputSchema": true,
+                "hasOutputSchema": true,
+                "inputSchemaAt": "extensions.bazaar.info.input",
+                "outputSchemaAt": "extensions.bazaar.info.output"
+              },
+              "cors": {
+                "exposeHeaders": null,
+                "exposesPaymentRequired": false,
+                "exposesPaymentResponse": false
+              },
+              "error": null,
+              "ssrfBlocked": null,
+              "attempts": [
+                {
+                  "method": "GET",
+                  "status": 402,
+                  "error": null
+                }
+              ]
+            },
+            "openapi": {
+              "fetched": true,
+              "status": 200,
+              "validJson": true,
+              "hasPaths": true,
+              "routeDocumented": true,
+              "matchedPath": "/check",
+              "methodsDocumented": [
+                "GET"
+              ],
+              "hasPaymentInfo": true,
+              "has402Response": true,
+              "error": null
+            },
+            "wellKnownX402": {
+              "path": "/.well-known/x402",
+              "status": 200,
+              "validJson": true,
+              "listedRouteCount": 1,
+              "listsTargetRoute": true,
+              "error": null
+            },
+            "wellKnownX402Json": {
+              "path": "/.well-known/x402.json",
+              "status": 404,
+              "validJson": false,
+              "listedRouteCount": 0,
+              "listsTargetRoute": false,
+              "error": null
+            },
+            "llmsTxt": {
+              "status": 200,
+              "contentType": "text/plain;charset=utf-8",
+              "bytes": 931,
+              "looksLikeHtml": false,
+              "exists": true,
+              "mentionsTargetRoute": true,
+              "error": null
+            }
+          },
+          "bonus": {
+            "corsExposeHeaders": {
+              "exposeHeaders": null,
+              "exposesPaymentRequired": false,
+              "exposesPaymentResponse": false
+            },
+            "mcpManifest": {
+              "status": 404,
+              "validJson": false
+            },
+            "mcpServerCard": {
+              "status": 404,
+              "validJson": false
+            }
+          },
+          "verdict": "NEEDS_FIXES",
+          "score": 95,
+          "fixes": [
+            {
+              "priority": 1,
+              "severity": "medium",
+              "code": "WELL_KNOWN_X402_JSON_MISSING",
+              "title": "Serve /.well-known/x402.json",
+              "detail": "https://x402-launch-check.loudtzu.workers.dev/.well-known/x402.json returned HTTP 404. Serve a JSON manifest listing paid routes.",
+              "targetPath": "/.well-known/x402.json"
+            },
+            {
+              "priority": 2,
+              "severity": "low",
+              "code": "CORS_EXPOSE_HEADERS_INCOMPLETE",
+              "title": "Expose payment headers via CORS (optional)",
+              "detail": "Access-Control-Expose-Headers on the 402 should include PAYMENT-REQUIRED and PAYMENT-RESPONSE so browser agents can read them.",
+              "targetPath": "/check"
+            },
+            {
+              "priority": 3,
+              "severity": "low",
+              "code": "MCP_MANIFEST_MISSING",
+              "title": "Serve an MCP manifest (optional)",
+              "detail": "Neither /.well-known/mcp.json nor /.well-known/mcp/server-card.json returned JSON. Only matters if you offer MCP.",
+              "targetPath": "/.well-known/mcp.json"
+            }
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "priority": 1,
+          "severity": "medium",
+          "code": "WELL_KNOWN_X402_JSON_MISSING",
+          "title": "Serve /.well-known/x402.json",
+          "detail": "https://x402-launch-check.loudtzu.workers.dev/.well-known/x402.json returned HTTP 404. Serve a JSON manifest listing paid routes.",
+          "targetPath": "/.well-known/x402.json"
+        },
+        {
+          "priority": 2,
+          "severity": "low",
+          "code": "CORS_EXPOSE_HEADERS_INCOMPLETE",
+          "title": "Expose payment headers via CORS (optional)",
+          "detail": "Access-Control-Expose-Headers on the 402 should include PAYMENT-REQUIRED and PAYMENT-RESPONSE so browser agents can read them.",
+          "targetPath": "/check"
+        },
+        {
+          "priority": 3,
+          "severity": "low",
+          "code": "MCP_MANIFEST_MISSING",
+          "title": "Serve an MCP manifest (optional)",
+          "detail": "Neither /.well-known/mcp.json nor /.well-known/mcp/server-card.json returned JSON. Only matters if you offer MCP.",
+          "targetPath": "/.well-known/mcp.json"
+        }
+      ],
+      "ssrfBlockedRedirect": null,
+      "limits": {
+        "maxRoutes": 5,
+        "maxRedirects": 3,
+        "timeoutMs": 8000,
+        "maxResponseBytes": 524288
+      },
+      "scoring": {
+        "valid402": 30,
+        "bazaarPresent": 15,
+        "bazaarInput": 10,
+        "bazaarOutput": 10,
+        "openapiExists": 5,
+        "openapiPaymentInfo": 8,
+        "openapi402": 7,
+        "wellKnownJson": 5,
+        "wellKnown": 5,
+        "llms": 5
+      },
+      "notes": [
+        "Unpaid probes only: no payment is sent to the target.",
+        "Overall verdict and score are those of the best checked route when an origin lists several.",
+        "DNS names are not resolved before fetching; literal private IPs, internal names and redirects to them are blocked."
+      ]
+    },
+    "stdio check_x402_discovery": {
+      "service": "x402-discovery-check",
+      "checkedAt": "2026-12-28T09:07:36.965Z",
+      "input": {
+        "url": "https://x402-public-data.loudtzu.workers.dev/weather/brief",
+        "method": null,
+        "usedExample": false,
+        "mode": "route"
+      },
+      "origin": "https://x402-public-data.loudtzu.workers.dev",
+      "originReachable": true,
+      "routeDiscovery": "input route URL",
+      "verdict": "NEEDS_FIXES",
+      "score": 95,
+      "summary": "The route returns a valid 402, but 1 discovery gap(s) remain. See fixes in priority order.",
+      "bestRoute": "/weather/brief",
+      "routes": [
+        {
+          "route": "https://x402-public-data.loudtzu.workers.dev/weather/brief",
+          "path": "/weather/brief",
+          "method": "GET",
+          "methodSource": "openapi",
+          "reachable": true,
+          "checks": {
+            "probe": {
+              "method": "GET",
+              "status": 402,
+              "finalUrl": "https://x402-public-data.loudtzu.workers.dev/weather/brief",
+              "redirects": [],
+              "is402": true,
+              "challengeSource": "PAYMENT-REQUIRED header",
+              "x402Version": 2,
+              "acceptsCount": 1,
+              "bazaar": {
+                "present": true,
+                "locations": [
+                  "extensions.bazaar (PAYMENT-REQUIRED header)"
+                ],
+                "hasInputSchema": true,
+                "hasOutputSchema": true,
+                "inputSchemaAt": "extensions.bazaar.info.input",
+                "outputSchemaAt": "extensions.bazaar.info.output"
+              },
+              "cors": {
+                "exposeHeaders": null,
+                "exposesPaymentRequired": false,
+                "exposesPaymentResponse": false
+              },
+              "error": null,
+              "ssrfBlocked": null,
+              "attempts": [
+                {
+                  "method": "GET",
+                  "status": 402,
+                  "error": null
+                }
+              ]
+            },
+            "openapi": {
+              "fetched": true,
+              "status": 200,
+              "validJson": true,
+              "hasPaths": true,
+              "routeDocumented": true,
+              "matchedPath": "/weather/brief",
+              "methodsDocumented": [
+                "GET"
+              ],
+              "hasPaymentInfo": true,
+              "has402Response": true,
+              "error": null
+            },
+            "wellKnownX402": {
+              "path": "/.well-known/x402",
+              "status": 200,
+              "validJson": true,
+              "listedRouteCount": 4,
+              "listsTargetRoute": true,
+              "error": null
+            },
+            "wellKnownX402Json": {
+              "path": "/.well-known/x402.json",
+              "status": 404,
+              "validJson": false,
+              "listedRouteCount": 0,
+              "listsTargetRoute": false,
+              "error": null
+            },
+            "llmsTxt": {
+              "status": 200,
+              "contentType": "text/plain;charset=utf-8",
+              "bytes": 1588,
+              "looksLikeHtml": false,
+              "exists": true,
+              "mentionsTargetRoute": true,
+              "error": null
+            }
+          },
+          "bonus": {
+            "corsExposeHeaders": {
+              "exposeHeaders": null,
+              "exposesPaymentRequired": false,
+              "exposesPaymentResponse": false
+            },
+            "mcpManifest": {
+              "status": 404,
+              "validJson": false
+            },
+            "mcpServerCard": {
+              "status": 404,
+              "validJson": false
+            }
+          },
+          "verdict": "NEEDS_FIXES",
+          "score": 95,
+          "fixes": [
+            {
+              "priority": 1,
+              "severity": "medium",
+              "code": "WELL_KNOWN_X402_JSON_MISSING",
+              "title": "Serve /.well-known/x402.json",
+              "detail": "https://x402-public-data.loudtzu.workers.dev/.well-known/x402.json returned HTTP 404. Serve a JSON manifest listing paid routes.",
+              "targetPath": "/.well-known/x402.json"
+            },
+            {
+              "priority": 2,
+              "severity": "low",
+              "code": "CORS_EXPOSE_HEADERS_INCOMPLETE",
+              "title": "Expose payment headers via CORS (optional)",
+              "detail": "Access-Control-Expose-Headers on the 402 should include PAYMENT-REQUIRED and PAYMENT-RESPONSE so browser agents can read them.",
+              "targetPath": "/weather/brief"
+            },
+            {
+              "priority": 3,
+              "severity": "low",
+              "code": "MCP_MANIFEST_MISSING",
+              "title": "Serve an MCP manifest (optional)",
+              "detail": "Neither /.well-known/mcp.json nor /.well-known/mcp/server-card.json returned JSON. Only matters if you offer MCP.",
+              "targetPath": "/.well-known/mcp.json"
+            }
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "priority": 1,
+          "severity": "medium",
+          "code": "WELL_KNOWN_X402_JSON_MISSING",
+          "title": "Serve /.well-known/x402.json",
+          "detail": "https://x402-public-data.loudtzu.workers.dev/.well-known/x402.json returned HTTP 404. Serve a JSON manifest listing paid routes.",
+          "targetPath": "/.well-known/x402.json"
+        },
+        {
+          "priority": 2,
+          "severity": "low",
+          "code": "CORS_EXPOSE_HEADERS_INCOMPLETE",
+          "title": "Expose payment headers via CORS (optional)",
+          "detail": "Access-Control-Expose-Headers on the 402 should include PAYMENT-REQUIRED and PAYMENT-RESPONSE so browser agents can read them.",
+          "targetPath": "/weather/brief"
+        },
+        {
+          "priority": 3,
+          "severity": "low",
+          "code": "MCP_MANIFEST_MISSING",
+          "title": "Serve an MCP manifest (optional)",
+          "detail": "Neither /.well-known/mcp.json nor /.well-known/mcp/server-card.json returned JSON. Only matters if you offer MCP.",
+          "targetPath": "/.well-known/mcp.json"
+        }
+      ],
+      "ssrfBlockedRedirect": null,
+      "limits": {
+        "maxRoutes": 5,
+        "maxRedirects": 3,
+        "timeoutMs": 8000,
+        "maxResponseBytes": 524288
+      },
+      "scoring": {
+        "valid402": 30,
+        "bazaarPresent": 15,
+        "bazaarInput": 10,
+        "bazaarOutput": 10,
+        "openapiExists": 5,
+        "openapiPaymentInfo": 8,
+        "openapi402": 7,
+        "wellKnownJson": 5,
+        "wellKnown": 5,
+        "llms": 5
+      },
+      "notes": [
+        "Unpaid probes only: no payment is sent to the target.",
+        "Overall verdict and score are those of the best checked route when an origin lists several.",
+        "DNS names are not resolved before fetching; literal private IPs, internal names and redirects to them are blocked."
+      ]
+    }
+  }
+}

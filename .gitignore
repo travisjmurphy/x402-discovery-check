@@ -1,0 +1,4 @@
+node_modules/
+built/
+.wrangler/
+.wrangler-dry-run/

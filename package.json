@@ -1,0 +1,45 @@
+{
+  "name": "x402-discovery-check",
+  "version": "1.0.0",
+  "description": "x402 Discovery Readiness Check (Cloudflare Worker x402 v2 + stdio/HTTP MCP server): checks /openapi.json, /.well-known/x402(.json), /llms.txt and the 402 extensions.bazaar block of a public x402 origin or route, with an ordered fix list.",
+  "type": "module",
+  "bin": {
+    "x402-discovery-check": "./bin/x402-discovery-check.js",
+    "x402-discovery-check-mcp": "./built/mcp-stdio.js"
+  },
+  "exports": {
+    ".": "./built/app.js",
+    "./worker": "./built/worker.js",
+    "./mcp": "./built/mcp-core.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && chmod +x built/mcp-stdio.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "mcp:stdio": "node built/mcp-stdio.js",
+    "smoke:live": "node scripts/live-smoke.mjs",
+    "check:runtime": "node scripts/runtime-check-dev.mjs",
+    "scan:secrets": "node scripts/secret-scan.mjs"
+  },
+  "devDependencies": {
+    "@coinbase/x402": "^2.1.0",
+    "@x402/core": "^2.31.0",
+    "@x402/evm": "^2.31.0",
+    "@x402/extensions": "^2.32.0",
+    "@x402/hono": "^2.31.0",
+    "hono": "^4.13.18",
+    "typescript": "^5.9.0",
+    "@types/node": "^24.0.0",
+    "wrangler": "^4.166.0"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "license": "MIT",
+  "files": [
+    "bin",
+    "built",
+    "README.md",
+    "LICENSE"
+  ]
+}

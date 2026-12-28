@@ -1,0 +1,196 @@
+{
+  "bundle": {
+    "bytes": 1210618,
+    "hasFs": false,
+    "hasThirdParty": false,
+    "hardcodedPayTo": false
+  },
+  "failClosed503": {
+    "status": 503,
+    "body": {
+      "error": "MISCONFIGURED",
+      "reason": "X402_PAY_TO_UNSET",
+      "message": "X402_PAY_TO is not set. Set it to the public 0x payout address that should receive payments.",
+      "charged": false,
+      "settled": false
+    }
+  },
+  "workerdChecks": [
+    {
+      "name": "bundle: 0 Node fs/createRequire",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "bundle: 0 third-party APIs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "bundle: no hardcoded payout address",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "workerd: unset X402_PAY_TO fails closed with HTTP 503 + CORS",
+      "ok": true,
+      "detail": "HTTP 503"
+    },
+    {
+      "name": "workerd: invalid X402_PAY_TO fails closed with HTTP 503",
+      "ok": true,
+      "detail": "HTTP 503"
+    },
+    {
+      "name": "workerd GET /",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "workerd GET /health",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "workerd GET /.well-known/x402.json",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "workerd GET /.well-known/x402",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "workerd GET /.well-known/mcp.json",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "workerd GET /.well-known/mcp/server-card.json",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "workerd GET /openapi.json",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "workerd GET /llms.txt",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "workerd GET /example",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "workerd OPTIONS CORS expose headers incl. X-Guard-Receipt-*",
+      "ok": true,
+      "detail": "PAYMENT-REQUIRED, PAYMENT-RESPONSE, X-PAYMENT-RESPONSE, X-Guard-Receipt-Signature, X-Guard-Receipt-Key-Id, X-Guard-Receipt-Timestamp"
+    },
+    {
+      "name": "workerd POST /mcp tools/list returns check_x402_discovery",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "workerd bare GET /v1/discovery-check -> 402 v2 (5000)",
+      "ok": true,
+      "detail": "HTTP 402"
+    },
+    {
+      "name": "workerd GET ?url=example /v1/discovery-check -> 402 v2 (5000)",
+      "ok": true,
+      "detail": "HTTP 402"
+    },
+    {
+      "name": "workerd POST JSON /v1/discovery-check -> 402 v2 (5000)",
+      "ok": true,
+      "detail": "HTTP 402"
+    },
+    {
+      "name": "workerd SSRF block (free 400): http://127.0.0.1/",
+      "ok": true,
+      "detail": "HTTP 400 PRIVATE_OR_INTERNAL_HOST"
+    },
+    {
+      "name": "workerd SSRF block (free 400): http://169.254.169.254/",
+      "ok": true,
+      "detail": "HTTP 400 PRIVATE_OR_INTERNAL_HOST"
+    },
+    {
+      "name": "workerd SSRF block (free 400): http://[::ffff:127.0.0.1]/",
+      "ok": true,
+      "detail": "HTTP 400 PRIVATE_OR_INTERNAL_HOST"
+    },
+    {
+      "name": "workerd SSRF block (free 400): http://2130706433/",
+      "ok": true,
+      "detail": "HTTP 400 PRIVATE_OR_INTERNAL_HOST"
+    },
+    {
+      "name": "workerd SSRF block (free 400): https://user:pass@example.com/",
+      "ok": true,
+      "detail": "HTTP 400 CREDENTIALS_IN_URL"
+    },
+    {
+      "name": "workerd SSRF block (free 400): file:///etc/passwd",
+      "ok": true,
+      "detail": "HTTP 400 SCHEME_NOT_ALLOWED"
+    },
+    {
+      "name": "workerd SSRF block (free 400): https://svc.internal/",
+      "ok": true,
+      "detail": "HTTP 400 PRIVATE_OR_INTERNAL_HOST"
+    },
+    {
+      "name": "x402-preflight GET /v1/discovery-check discovery score === 100/100",
+      "ok": true,
+      "detail": "verdict=pass score=100/100"
+    }
+  ],
+  "preflightScores": {
+    "GET /v1/discovery-check": {
+      "verdict": "pass",
+      "discoveryScore": 100,
+      "checks": [
+        {
+          "id": "wellKnownX402",
+          "status": "pass",
+          "message": "/.well-known/x402.json: present and valid JSON",
+          "points": 30,
+          "max": 30
+        },
+        {
+          "id": "wellKnownMcp",
+          "status": "pass",
+          "message": "/.well-known/mcp.json: present and valid JSON",
+          "points": 20,
+          "max": 20
+        },
+        {
+          "id": "openapi",
+          "status": "pass",
+          "message": "/openapi.json: present and valid JSON",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "id": "cors",
+          "status": "pass",
+          "message": "CORS exposes payment headers",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
+  },
+  "summary": {
+    "passed": 27,
+    "total": 27,
+    "allPassed": true
+  }
+}
